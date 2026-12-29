@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kilau 2027 — Generator Kartu Ucapan Tahun Baru</title>
+  <meta name="description" content="Rancang kartu ucapan Tahun Baru 2027 yang elegan dengan pilihan template mewah, foto pribadi, animasi kembang api, dan lagu favorit. Dapat diinstall di Windows, Android, iOS, dan HarmonyOS." />
+  <meta name="theme-color" content="#090e1a" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Kilau 2027 — Generator Kartu Ucapan Tahun Baru" />
+  <meta property="og:description" content="Buat & bagikan kartu ucapan Tahun Baru lengkap dengan foto, animasi kembang api, dan musik favoritmu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icons/icon-512.png" />
+
+  <!-- PWA & Cross-Platform Install Meta Tags -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <!-- iOS / Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kilau 2027" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <!-- Android / Chrome / HarmonyOS / Huawei Browser -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Kilau 2027" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Windows Edge / Tile -->
+  <meta name="msapplication-TileColor" content="#090e1a" />
+  <meta name="msapplication-TileImage" content="./icons/icon-144.png" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="studio-header">
+      <div class="brand-group">
+        <img src="./icons/favicon-64.png" alt="Logo Kilau 2027" class="brand-logo" width="32" height="32" />
+        <div class="brand-text">
+          <h1>Kilau 2027</h1>
+          <span class="brand-subtitle">Studio Kartu Ucapan Tahun Baru</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Aksi utama">
+        <button type="button" id="btnPreviewEnvelope" class="btn btn-ghost" title="Pratinjau sebagai amplop interaktif">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span class="btn-label">Amplop</span>
+        </button>
+
+        <button type="button" id="btnInstallOpen" class="btn btn-ghost" title="Install di Windows, Android, iOS & HarmonyOS">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          <span class="btn-label">Install</span>
+        </button>
+
+        <button type="button" id="btnExportOpen" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" y1="2" x2="12" y2="15" />
+          </svg>
+          <span>Simpan &amp; Bagikan</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="studio-main">
+      <!-- Live Canvas Preview Stage -->
+      <section class="canvas-stage" aria-label="Pratinjau kartu langsung">
+        <div class="stage-surface">
+          <div id="canvasWrapper" class="canvas-wrapper">
+            <canvas id="cardCanvas" width="1080" height="1080" aria-label="Kanvas kartu ucapan Tahun Baru 2027"></canvas>
+            <p class="canvas-hint" id="canvasHint">Ketuk kartu untuk meluncurkan kembang api</p>
+          </div>
+        </div>
+
+        <!-- Compact Floating Control Bar -->
+        <div class="stage-toolbar" role="toolbar" aria-label="Kontrol pratinjau">
+          <div class="ratio-group" role="group" aria-label="Rasio ukuran kartu">
+            <button type="button" class="ratio-btn active" data-ratio="1:1">1:1</button>
+            <button type="button" class="ratio-btn" data-ratio="9:16">9:16</button>
+            <button type="button" class="ratio-btn" data-ratio="4:5">4:5</button>
+            <button type="button" class="ratio-btn" data-ratio="16:9">16:9</button>
+          </div>
+
+          <span class="toolbar-divider" aria-hidden="true"></span>
+
+          <div class="playback-group">
+            <button type="button" id="btnToggleAnim" class="icon-btn" title="Putar atau jeda animasi" aria-label="Putar atau jeda animasi">
+              <svg id="iconAnimPause" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <svg id="iconAnimPlay" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" class="hidden" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+            </button>
+
+            <button type="button" id="btnBurstFirework" class="icon-btn" title="Luncurkan kembang api" aria-label="Luncurkan kembang api">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+            </button>
+
+            <button type="button" id="btnQuickMusic" class="music-pill" title="Putar atau hentikan musik latar">
+              <span class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span id="quickMusicLabel">Putar Musik</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor Inspector Panel -->
+      <aside class="editor-panel" aria-label="Panel pengaturan desain kartu">
+        <div class="editor-tabs" role="tablist" aria-label="Kategori desain">
+          <button type="button" role="tab" id="tab-template" aria-selected="true" aria-controls="panel-template" class="editor-tab active" data-tab="template">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Tema</span>
+          </button>
+          <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" class="editor-tab" data-tab="text">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 7 4 4 20 4 20 7" />
+              <line x1="9" y1="20" x2="15" y2="20" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+            <span>Ucapan</span>
+          </button>
+          <button type="button" role="tab" id="tab-media" aria-selected="false" aria-controls="panel-media" class="editor-tab" data-tab="media">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Foto &amp; Efek</span>
+          </button>
+          <button type="button" role="tab" id="tab-music" aria-selected="false" aria-controls="panel-music" class="editor-tab" data-tab="music">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>Musik</span>
+          </button>
+        </div>
+
+        <div class="editor-body">
+          <!-- TAB 1: TEMA & TATA LETAK -->
+          <div id="panel-template" role="tabpanel" aria-labelledby="tab-template" class="tab-panel active">
+            <div class="control-section">
+              <h2 class="section-title">Template Tahun Baru</h2>
+              <div id="templateGrid" class="template-grid"></div>
+            </div>
+
+            <div class="control-section">
+              <h2 class="section-title">Gaya Bingkai &amp; Tata Letak</h2>
+              <div class="chip-grid" id="layoutGrid">
+                <button type="button" class="choice-chip active" data-layout="artdeco">Bingkai Emas</button>
+                <button type="button" class="choice-chip" data-layout="editorial">Minimalis</button>
+                <button type="button" class="choice-chip" data-layout="poster">Poster 2027</button>
+                <button type="button" class="choice-chip" data-layout="framed">Bingkai Modern</button>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <div class="section-header-row">
+                <h2 class="section-title">Warna Latar Kustom</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" id="chkCustomBg" />
+                  <span>Aktifkan</span>
+                </label>
+              </div>
+              <div class="color-pair" id="customBgControls">
+                <label class="color-field">
+                  <span>Warna Atas</span>
+                  <input type="color" id="bgColorTop" value="#0a1228" />
+                </label>
+                <label class="color-field">
+                  <span>Warna Bawah</span>
+                  <input type="color" id="bgColorBottom" value="#1a243d" />
+                </label>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h2 class="section-title">Warna Aksen &amp; Teks</h2>
+              <div class="color-pair">
+                <label class="color-field">
+                  <span>Aksen / Emas</span>
+                  <input type="color" id="accentColor" value="#e8c766" />
+                </label>
+                <label class="color-field">
+                  <span>Teks Utama</span>
+                  <input type="color" id="textColor" value="#faf4e6" />
+                </label>
+              </div>
+              <button type="button" id="btnResetTheme" class="link-btn">Kembalikan warna asli template</button>
+            </div>
+          </div>
+
+          <!-- TAB 2: UCAPAN & TIPOGRAFI -->
+          <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="tab-panel">
+            <div class="control-section">
+              <h2 class="section-title">Isi Kartu Ucapan</h2>
+              <div class="field-group">
+                <label for="inputBadge">Label Atas / Tahun</label>
+                <input type="text" id="inputBadge" maxlength="40" value="EDISI TAHUN BARU" placeholder="Mis. 2027 • Edisi Spesial" />
+              </div>
+              <div class="field-group">
+                <label for="inputTitle">Judul Utama</label>
+                <input type="text" id="inputTitle" maxlength="60" value="Selamat Tahun Baru 2027" placeholder="Selamat Tahun Baru 2027" />
+              </div>
+              <div class="field-group">
+                <label for="inputRecipient">Kepada (Opsional)</label>
+                <input type="text" id="inputRecipient" maxlength="50" value="Keluarga &amp; Sahabat Tercinta" placeholder="Nama penerima" />
+              </div>
+              <div class="field-group">
+                <label for="inputMessage">Pesan / Doa Ucapan</label>
+                <textarea id="inputMessage" rows="4" maxlength="320" placeholder="Tulis doa dan harapan terbaikmu untuk tahun yang baru...">Semoga di tahun 2027 setiap langkah kita dipenuhi kesehatan, kedamaian, keberkahan, serta kebahagiaan yang berlimpah bersama orang-orang tersayang.</textarea>
+              </div>
+              <div class="field-group">
+                <label for="inputSender">Dari / Pengirim</label>
+                <input type="text" id="inputSender" maxlength="50" value="Dengan hangat, Keluarga Besar" placeholder="Nama pengirim" />
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h2 class="section-title">Inspirasi Ucapan Cepat</h2>
+              <div id="presetQuotes" class="quote-chips"></div>
+            </div>
+
+            <div class="control-section">
+              <h2 class="section-title">Gaya Huruf &amp; Perataan</h2>
+              <div class="chip-grid" id="fontGrid">
+                <button type="button" class="choice-chip active" data-font="classic">Serif Klasik</button>
+                <button type="button" class="choice-chip" data-font="royal">Royal Display</button>
+                <button type="button" class="choice-chip" data-font="script">Kaligrafi</button>
+                <button type="button" class="choice-chip" data-font="modern">Sans Modern</button>
+              </div>
+
+              <div class="align-row">
+                <span class="mini-label">Perataan</span>
+                <div class="segmented" role="group" aria-label="Perataan teks">
+                  <button type="button" class="seg-btn" data-align="left">Kiri</button>
+                  <button type="button" class="seg-btn active" data-align="center">Tengah</button>
+                  <button type="button" class="seg-btn" data-align="right">Kanan</button>
+                </div>
+              </div>
+
+              <label class="slider-field">
+                <div class="slider-top">
+                  <span>Ukuran Teks</span>
+                  <span id="fontScaleReadout">100%</span>
+                </div>
+                <input type="range" id="rangeFontScale" min="75" max="125" value="100" />
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB 3: FOTO & ANIMASI -->
+          <div id="panel-media" role="tabpanel" aria-labelledby="tab-media" class="tab-panel">
+            <div class="control-section">
+              <h2 class="section-title">Foto Pribadi</h2>
+              <label class="upload-dropzone" id="photoDropzone" for="photoInput">
+                <input type="file" id="photoInput" accept="image/*" hidden />
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span id="photoUploadLabel">Pilih atau seret foto ke sini</span>
+                <small>JPG, PNG, WebP • Diproses 100% lokal di perangkat</small>
+              </label>
+
+              <div id="photoControls" class="photo-controls hidden">
+                <div class="photo-meta-row">
+                  <span id="photoFileName" class="file-chip">foto.jpg</span>
+                  <button type="button" id="btnRemovePhoto" class="link-btn danger">Hapus foto</button>
+                </div>
+
+                <div class="field-group">
+                  <span class="mini-label">Bentuk Bingkai Foto</span>
+                  <div class="chip-grid" id="photoShapeGrid">
+                    <button type="button" class="choice-chip active" data-shape="arch">Lengkung</button>
+                    <button type="button" class="choice-chip" data-shape="circle">Lingkaran</button>
+                    <button type="button" class="choice-chip" data-shape="rounded">Polaroid</button>
+                    <button type="button" class="choice-chip" data-shape="background">Latar Penuh</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <span class="mini-label">Filter Warna</span>
+                  <div class="chip-grid" id="photoFilterGrid">
+                    <button type="button" class="choice-chip active" data-filter="none">Normal</button>
+                    <button type="button" class="choice-chip" data-filter="warm">Hangat</button>
+                    <button type="button" class="choice-chip" data-filter="bw">Hitam Putih</button>
+                    <button type="button" class="choice-chip" data-filter="vintage">Klasik</button>
+                  </div>
+                </div>
+
+                <label class="slider-field">
+                  <div class="slider-top"><span>Zoom Foto</span><span id="photoZoomReadout">100%</span></div>
+                  <input type="range" id="rangePhotoZoom" min="80" max="200" value="100" />
+                </label>
+
+                <label class="slider-field">
+                  <div class="slider-top"><span>Geser Vertikal</span><span id="photoYReadout">0</span></div>
+                  <input type="range" id="rangePhotoY" min="-50" max="50" value="0" />
+                </label>
+
+                <label class="slider-field">
+                  <div class="slider-top"><span>Gelapkan Latar (bila Latar Penuh)</span><span id="photoDimReadout">55%</span></div>
+                  <input type="range" id="rangePhotoDim" min="15" max="85" value="55" />
+                </label>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h2 class="section-title">Efek Animasi Kartu</h2>
+              <div class="chip-grid cols-2" id="animGrid">
+                <button type="button" class="choice-chip active" data-anim="fireworks">Kembang Api</button>
+                <button type="button" class="choice-chip" data-anim="mix">Pesta Campuran</button>
+                <button type="button" class="choice-chip" data-anim="confetti">Konfeti Emas</button>
+                <button type="button" class="choice-chip" data-anim="snow">Kilau Bintang</button>
+                <button type="button" class="choice-chip" data-anim="lanterns">Lentera Malam</button>
+                <button type="button" class="choice-chip" data-anim="none">Statis (Tanpa)</button>
+              </div>
+
+              <label class="slider-field">
+                <div class="slider-top"><span>Intensitas Animasi</span><span id="animIntensityReadout">Sedang</span></div>
+                <input type="range" id="rangeAnimIntensity" min="1" max="3" step="1" value="2" />
+              </label>
+
+              <label class="toggle-row">
+                <span>Efek suara letupan lembut</span>
+                <input type="checkbox" id="chkFireworkSfx" checked />
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB 4: MUSIK & AUDIO -->
+          <div id="panel-music" role="tabpanel" aria-labelledby="tab-music" class="tab-panel">
+            <div class="control-section">
+              <h2 class="section-title">Unggah Lagu Kesukaan</h2>
+              <label class="upload-dropzone compact" id="audioDropzone" for="audioInput">
+                <input type="file" id="audioInput" accept="audio/*" hidden />
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+                <span id="audioUploadLabel">Pilih file MP3, WAV, M4A, atau OGG</span>
+                <small>Diputar langsung dari perangkat tanpa diunggah</small>
+              </label>
+
+              <div id="customAudioBadge" class="audio-selected hidden">
+                <span id="customAudioName" class="file-chip">lagu.mp3</span>
+                <button type="button" id="btnRemoveAudio" class="link-btn danger">Hapus</button>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h2 class="section-title">Musik Instrumental Bawaan</h2>
+              <p class="helper-note">Bebas hak cipta &amp; bekerja offline di semua perangkat.</p>
+              <div class="track-list" id="trackList">
+                <button type="button" class="track-item active" data-track="auld">
+                  <div class="track-info">
+                    <strong>Lonceng Tahun Baru</strong>
+                    <span>Melodi kotak musik klasik hangat</span>
+                  </div>
+                  <span class="track-badge">Bawaan</span>
+                </button>
+                <button type="button" class="track-item" data-track="ambient">
+                  <div class="track-info">
+                    <strong>Malam Emas 2027</strong>
+                    <span>Alunan piano lembut &amp; kilau bintang</span>
+                  </div>
+                  <span class="track-badge">Bawaan</span>
+                </button>
+                <button type="button" class="track-item" data-track="waltz">
+                  <div class="track-info">
+                    <strong>Pesta Bintang Waltz</strong>
+                    <span>Irama perayaan ceria &amp; anggun</span>
+                  </div>
+                  <span class="track-badge">Bawaan</span>
+                </button>
+                <button type="button" class="track-item" data-track="none">
+                  <div class="track-info">
+                    <strong>Tanpa Musik</strong>
+                    <span>Hanya visual dan animasi</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <div class="player-box">
+                <button type="button" id="btnMusicPlay" class="btn btn-primary full-width">Putar Pratinjau Musik</button>
+                <canvas id="audioViz" width="320" height="44" aria-hidden="true"></canvas>
+                <label class="slider-field">
+                  <div class="slider-top"><span>Volume</span><span id="volumeReadout">75%</span></div>
+                  <input type="range" id="rangeVolume" min="0" max="100" value="75" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL: Simpan & Bagikan -->
+  <div id="modalExport" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="exportTitle">Simpan &amp; Bagikan Kartu</h2>
+        <button type="button" class="icon-btn close-modal" data-close="modalExport" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="export-option-list">
+          <button type="button" id="btnDownloadPng" class="export-card">
+            <div class="export-icon">PNG</div>
+            <div>
+              <strong>Unduh Gambar HD</strong>
+              <span>Tajam &amp; siap kirim ke WhatsApp, Instagram, atau dicetak</span>
+            </div>
+          </button>
+
+          <button type="button" id="btnRecordVideo" class="export-card">
+            <div class="export-icon">VID</div>
+            <div>
+              <strong id="recordBtnTitle">Rekam Video Animasi (6 dtk)</strong>
+              <span id="recordBtnDesc">Lengkap dengan kembang api &amp; musik yang sedang dipilih</span>
+            </div>
+          </button>
+
+          <button type="button" id="btnNativeShare" class="export-card">
+            <div class="export-icon">↗</div>
+            <div>
+              <strong>Bagikan Langsung</strong>
+              <span>Kirim gambar atau tautan kartu via menu berbagi perangkat</span>
+            </div>
+          </button>
+
+          <button type="button" id="btnCopyLink" class="export-card">
+            <div class="export-icon">URL</div>
+            <div>
+              <strong>Salin Tautan Amplop Interaktif</strong>
+              <span>Penerima membuka amplop digital beranimasi &amp; bermusik</span>
+            </div>
+          </button>
+        </div>
+
+        <div id="recordProgressWrap" class="record-progress hidden">
+          <div class="progress-track"><div id="recordProgressBar" class="progress-fill"></div></div>
+          <span id="recordProgressText">Merekam kartu animasi...</span>
+        </div>
+
+        <p class="modal-footnote">Catatan: Karena foto &amp; lagu pribadimu dijaga 100% lokal di perangkat (tidak diunggah ke server), tautan interaktif memuat desain, ucapan, animasi &amp; musik bawaan. Untuk mengirim beserta foto atau lagu MP3 pribadi, gunakan <strong>Rekam Video Animasi</strong> atau <strong>Unduh Gambar HD</strong>.</p>
+
+        <div class="draft-row">
+          <button type="button" id="btnSaveDraft" class="btn btn-ghost">Simpan Draf</button>
+          <button type="button" id="btnResetDraft" class="btn btn-ghost danger-text">Reset Kartu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Install Lintas Perangkat -->
+  <div id="modalInstall" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="installTitle">Install di Semua Perangkat</h2>
+        <button type="button" class="icon-btn close-modal" data-close="modalInstall" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div id="installHero" class="install-hero">
+          <img src="./icons/icon-192.png" alt="Ikon Kilau 2027" width="52" height="52" />
+          <div>
+            <strong id="detectedOsLabel">Mendeteksi perangkat...</strong>
+            <p>Aplikasi Web Progresif (PWA) — ringan, tanpa iklan, dan bisa digunakan offline.</p>
+          </div>
+        </div>
+
+        <button type="button" id="btnPromptInstall" class="btn btn-primary full-width hidden">
+          Install Kilau 2027 Sekarang
+        </button>
+
+        <div class="os-tabs" role="tablist" aria-label="Panduan sistem operasi">
+          <button type="button" role="tab" aria-selected="true" class="os-tab active" data-os="windows">Windows</button>
+          <button type="button" role="tab" aria-selected="false" class="os-tab" data-os="android">Android</button>
+          <button type="button" role="tab" aria-selected="false" class="os-tab" data-os="ios">iOS</button>
+          <button type="button" role="tab" aria-selected="false" class="os-tab" data-os="harmonyos">HarmonyOS</button>
+        </div>
+
+        <div id="osGuideBody" class="os-guide"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN: Amplop Pratinjau Interaktif -->
+  <div id="envelopeOverlay" class="envelope-overlay hidden" role="dialog" aria-modal="true" aria-label="Amplop kartu ucapan Tahun Baru">
+    <button type="button" id="btnCloseEnvelope" class="envelope-close" aria-label="Tutup pratinjau">&times; Kembali ke Editor</button>
+
+    <div id="envelopeStage" class="envelope-stage">
+      <div class="envelope-card" id="sealedEnvelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <span class="envelope-to">Untuk: <strong id="envRecipient">Keluarga &amp; Sahabat Tercinta</strong></span>
+          <button type="button" id="btnOpenSeal" class="wax-seal" aria-label="Buka kartu ucapan">
+            <span>2027</span>
+          </button>
+          <span class="envelope-cta">Ketuk segel emas untuk membuka &amp; memutar musik</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="openedCardStage" class="opened-stage hidden">
+      <canvas id="openedCanvas" width="1080" height="1080"></canvas>
+      <div class="opened-controls">
+        <button type="button" id="btnOpenedMusic" class="btn btn-ghost">Hentikan Musik</button>
+        <button type="button" id="btnOpenedBurst" class="btn btn-primary">Luncurkan Kembang Api</button>
+        <button type="button" id="btnOpenedEdit" class="btn btn-ghost">Edit Kartu Ini</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
