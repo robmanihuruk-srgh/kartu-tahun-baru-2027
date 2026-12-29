@@ -1385,3 +1385,19 @@ input[type="range"] {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ---------- Window Controls Overlay Safety Fallback ---------- */
+@media (display-mode: window-controls-overlay) {
+  .studio-header {
+    padding-top: calc(env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px) + 8px);
+  }
+
+  .envelope-close {
+    top: calc(env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px) + 10px);
+  }
+
+  .toast {
+    top: calc(env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px) + 64px);
+  }
+}
+
